@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set editing = opp and opp.opportunity_id %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} Opportunity{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('admin_dashboard') }}">← Back to dashboard</a>
+<h1 class="h4 my-3">{{ 'Edit' if editing else 'Add' }} Opportunity</h1>
+
+<form class="card card-body" method="post"
+      action="{{ url_for('edit_opportunity', opportunity_id=opp.opportunity_id) if editing else url_for('new_opportunity') }}">
+  <div class="row g-3">
+    <div class="col-12">
+      <label class="form-label" for="title">Title</label>
+      <input class="form-control" id="title" name="title" value="{{ opp.title if opp else '' }}" required>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3">{{ opp.description if opp else '' }}</textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="location">Location</label>
+      <input class="form-control" id="location" name="location" value="{{ opp.location if opp else '' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="date">Date</label>
+      <input class="form-control" id="date" name="date" type="date" value="{{ opp.date if opp else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="hours_value">Hours value</label>
+      <input class="form-control" id="hours_value" name="hours_value" type="number" step="0.5" min="0.5"
+             value="{{ opp.hours_value if opp else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="capacity">Capacity</label>
+      <input class="form-control" id="capacity" name="capacity" type="number" min="1"
+             value="{{ opp.capacity if opp else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="supervisor_id">Supervisor</label>
+      <select class="form-select" id="supervisor_id" name="supervisor_id" required>
+        <option value="">Choose…</option>
+        {% for s in supervisors %}
+          <option value="{{ s.user_id }}" {{ 'selected' if opp and opp.supervisor_id|string == s.user_id|string }}>{{ s.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ opp.title }}{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('opportunities') }}">← Back to opportunities</a>
+
+<div class="card mt-2">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <h1 class="h4">{{ opp.title }}</h1>
+      <span class="badge badge-{{ opp.status }}">{{ opp.status }}</span>
+    </div>
+    <dl class="row mb-3">
+      <dt class="col-5 col-md-2">Date</dt><dd class="col-7 col-md-4">{{ opp.date }}</dd>
+      <dt class="col-5 col-md-2">Hours value</dt><dd class="col-7 col-md-4">{{ opp.hours_value }} h</dd>
+      <dt class="col-5 col-md-2">Location</dt><dd class="col-7 col-md-4">{{ opp.location }}</dd>
+      <dt class="col-5 col-md-2">Supervisor</dt><dd class="col-7 col-md-4">{{ opp.supervisor_name }}</dd>
+      <dt class="col-5 col-md-2">Capacity</dt><dd class="col-7 col-md-4">{{ opp.capacity }}</dd>
+      <dt class="col-5 col-md-2">Seats left</dt><dd class="col-7 col-md-4">{{ opp.seats_left }}</dd>
+    </dl>
+    <p>{{ opp.description }}</p>
+    <form method="post" action="{{ url_for('signup', opportunity_id=opp.opportunity_id) }}">
+      <button class="btn btn-primary" type="submit">Sign Up</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

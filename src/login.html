@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{# The login page shows the full logo above the form, so the navbar is not repeated here #}
+{% block navbar %}{% endblock %}
+{% block content %}
+<div class="card login-card">
+  <div class="card-body p-4">
+    <div class="text-center mb-3">
+      <img class="vh-login-logo" src="{{ url_for('static', filename='img/volunteerhub-logo.png') }}"
+           alt="VolunteerHub – Volunteer Today, Make an Impact Tomorrow." width="720" height="406">
+    </div>
+    <h1 class="h4 mb-1">Sign In</h1>
+    <p class="text-muted small mb-4">Al al-Bayt University – Volunteering Portal</p>
+    <form method="post" action="{{ url_for('login') }}">
+      <div class="mb-3">
+        <label class="form-label" for="university_id">University ID</label>
+        <input class="form-control" id="university_id" name="university_id"
+               value="{{ request.form.university_id or '' }}" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Sign In</button>
+    </form>
+    <p class="text-muted small mt-3 mb-0">
+      After login: Student → Opportunities · Supervisor → Hours Review · Admin → Dashboard
+    </p>
+  </div>
+</div>
+{% endblock %}

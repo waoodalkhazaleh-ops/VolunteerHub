@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Approved-Hours Transcript{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Approved-Hours Transcript</h1>
+
+{% if students %}
+<form class="card card-body mb-3" method="get" action="{{ url_for('admin_transcript') }}">
+  <div class="d-flex gap-2">
+    <select class="form-select" name="student_id" required>
+      <option value="">Choose a student…</option>
+      {% for s in students %}
+        <option value="{{ s.user_id }}" {{ 'selected' if student_id == s.user_id }}>{{ s.university_id }} – {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Generate</button>
+  </div>
+  <div class="small text-muted mt-2">Lists approved records only, with total hours.</div>
+</form>
+{% endif %}
+
+{% if student %}
+<div class="card">
+  <div class="card-body">
+    <h2 class="h6">Student: {{ student.full_name }}</h2>
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead><tr><th>Opportunity</th><th>Date</th><th>Location</th><th>Approved hours</th></tr></thead>
+        <tbody>
+        {% for rec in records %}
+          <tr><td>{{ rec.title }}</td><td>{{ rec.date }}</td><td>{{ rec.location }}</td><td>{{ rec.hours_claimed }}</td></tr>
+        {% else %}
+          <tr><td colspan="4" class="text-muted">No approved hours yet.</td></tr>
+        {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="3">Total</th><th>{{ total }}</th></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Registrations{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">My Registrations</h1>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Opportunity</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for r in registrations %}
+        <tr>
+          <td>{{ r.title }}</td>
+          <td>{{ r.date }}</td>
+          <td>
+            {% if r.hours_status %}
+              Hours: <span class="badge badge-{{ r.hours_status }}">{{ r.hours_status }}</span>
+              {% if r.hours_status == 'Approved' %} {{ r.hours_claimed }}{% endif %}
+            {% else %}
+              <span class="badge badge-{{ r.status }}">{{ r.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r.status == 'Registered' and r.date > today %}
+              <form method="post" action="{{ url_for('cancel_registration', registration_id=r.registration_id) }}"
+                    onsubmit="return confirm('Cancel “{{ r.title }}”? Your seat will be released.');">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+              </form>
+            {% elif r.status == 'Registered' %}
+              <form class="d-flex gap-1" method="post"
+                    action="{{ url_for('submit_hours', registration_id=r.registration_id) }}">
+                <input class="form-control form-control-sm" style="max-width: 90px" type="number"
+                       name="hours_claimed" step="0.5" min="0.5" max="{{ r.hours_value }}"
+                       value="{{ r.hours_value }}" required>
+                <button class="btn btn-sm btn-primary" type="submit">Submit Hours</button>
+              </form>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-muted">You have no registrations yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p class="mt-3">Total approved hours: <strong>{{ total }}</strong> ·
+  <a href="{{ url_for('my_transcript') }}">View my transcript</a></p>
+{% endblock %}
