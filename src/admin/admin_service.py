@@ -47,10 +47,13 @@ def _active_count(db, opportunity_id):
     ).fetchone()[0]
 
 
-def add_opportunity(db, data, created_by):
+def add_opportunity(db, data, created_by, today=None):
     clean, error = _validate(db, data)
     if error:
         return False, error
+    today = today or _date.today().isoformat()
+    if clean["date"] < today:  # a new opportunity cannot start in the past
+        return False, "The date of a new opportunity cannot be in the past."
     with db:
         db.execute(
             """INSERT INTO Opportunities (title, description, location, date, hours_value,
