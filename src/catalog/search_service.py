@@ -2,6 +2,7 @@
 
 All queries use parameters (?) - never string concatenation of user input.
 """
+from datetime import date as _date
 
 # A seat is taken by registrations that are still active.
 SEATS_LEFT_SQL = """
@@ -9,6 +10,17 @@ SEATS_LEFT_SQL = """
                   WHERE r.opportunity_id = o.opportunity_id
                     AND r.status IN ('Registered', 'Completed')) AS seats_left
 """
+
+
+def close_past_opportunities(db, today=None):
+    """Mark every opportunity whose date has passed as Closed; returns how many changed."""
+    today = today or _date.today().isoformat()
+    with db:
+        cur = db.execute(
+            "UPDATE Opportunities SET status = 'Closed' WHERE date < ? AND status != 'Closed'",
+            (today,),
+        )
+    return cur.rowcount
 
 
 def search_opportunities(db, q="", date=None, location=None, status=None):
