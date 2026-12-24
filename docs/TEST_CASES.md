@@ -10,7 +10,7 @@ Run them with:
 python -m pytest -v
 ```
 
-**Result:** 45 tests passed, 0 failed.
+**Result:** 51 tests passed, 0 failed.
 
 ## CRUD coverage
 
@@ -55,6 +55,12 @@ python -m pytest -v
 | TC-28 | AC-9 | Admin deletes an opportunity | Opportunity 2 | Opportunity no longer found | `test_ac9_admin_deletes_opportunity` | ✅ Pass |
 | TC-29 | FR-5 | Invalid opportunity data | Capacity 0; supervisor = a student; capacity below registered | Each save rejected with a message | `test_invalid_opportunity_data_is_rejected`, `test_capacity_cannot_drop_below_registered_students` | ✅ Pass |
 | TC-30 | AC-10 | Approved-hours transcript | Student 4 (Sara) and student 5 (Noor) | Sara: 1 record, total 2.5 · Noor: none, total 0 | `test_ac10_transcript_lists_only_approved_hours_with_correct_total` | ✅ Pass |
+| TC-31 | NFR-4 | Past opportunity closes automatically | Opportunity 1 date 2026-12-01, today 2027-01-01 | Status becomes Closed; running again changes nothing | `test_past_opportunity_is_closed_automatically` | ✅ Pass |
+| TC-32 | NFR-4 | Future opportunities stay open | Close past opportunities, today 2027-01-01 | Opportunity 2 (2027-03-15) is still Open | `test_future_opportunities_stay_open` | ✅ Pass |
+| TC-33 | FR-3 | Sign up after automatic closing | Opportunity 2 moved to the past, then sign-up | Rejected: “this opportunity is Closed” | `test_auto_closed_opportunity_rejects_sign_up` | ✅ Pass |
+| TC-34 | FR-5 | Add an opportunity dated in the past | Date 2026-06-01, today 2027-01-01 | Rejected: date cannot be in the past | `test_new_opportunity_in_the_past_is_rejected` | ✅ Pass |
+| TC-35 | NFR-1 | Sign Up button only when Open | Open opportunity 1 and Full opportunity 3 | Button on 1; “Sign-up closed” on 3 | `test_sign_up_button_only_for_open_opportunities` | ✅ Pass |
+| TC-36 | NFR-1 | Listing shows past opportunity as Closed | Opportunity 2 dated 2020-01-01, search “blood” | Result shows the Closed badge | `test_listing_shows_past_opportunity_as_closed` | ✅ Pass |
 
 ## Test files
 
@@ -65,4 +71,5 @@ python -m pytest -v
 | `tests/test_transactions.py` | 18 | FR-3, FR-4, AC-5 – AC-8, NFR-4 |
 | `tests/test_admin.py` | 8 | FR-5, AC-9, AC-10 |
 | `tests/test_branding.py` | 4 | NFR-1 (logo and navigation) |
-| **Total** | **45** | |
+| `tests/test_final_release.py` | 6 | Stage 4 date rules and Sign Up button (NFR-1, NFR-4) |
+| **Total** | **51** | |
