@@ -1,4 +1,6 @@
 """FR-5 Manage & Reports — AC-9, AC-10."""
+from conftest import TODAY
+
 from src.admin import admin_service
 from src.catalog import search_service
 
@@ -14,7 +16,7 @@ NEW_OPPORTUNITY = {
 
 
 def test_ac9_admin_adds_opportunity_and_it_appears_in_listing(db):
-    ok, message = admin_service.add_opportunity(db, NEW_OPPORTUNITY, created_by=1)
+    ok, message = admin_service.add_opportunity(db, NEW_OPPORTUNITY, created_by=1, today=TODAY)
     assert ok, message
     titles = [o["title"] for o in search_service.search_opportunities(db, q="Beach")]
     assert titles == ["Beach Clean-up"]
@@ -36,10 +38,10 @@ def test_ac9_admin_deletes_opportunity(db):
 
 def test_invalid_opportunity_data_is_rejected(db):
     bad = dict(NEW_OPPORTUNITY, capacity="0")
-    ok, _ = admin_service.add_opportunity(db, bad, created_by=1)
+    ok, _ = admin_service.add_opportunity(db, bad, created_by=1, today=TODAY)
     assert not ok
     not_a_supervisor = dict(NEW_OPPORTUNITY, supervisor_id="4")   # user 4 is a student
-    ok, _ = admin_service.add_opportunity(db, not_a_supervisor, created_by=1)
+    ok, _ = admin_service.add_opportunity(db, not_a_supervisor, created_by=1, today=TODAY)
     assert not ok
 
 
