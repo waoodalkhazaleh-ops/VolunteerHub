@@ -71,12 +71,14 @@ def create_app(db_path=None):
     @require_role("Student")
     def opportunities():
         filters = {k: request.args.get(k, "") for k in ("q", "date", "location", "status")}
+        search_service.close_past_opportunities(get_db())  # past dates show as Closed
         results = search_service.search_opportunities(get_db(), **filters)
         return render_template("opportunities.html", opportunities=results, filters=filters)
 
     @app.route("/opportunities/<int:opportunity_id>")
     @require_role("Student")
     def opportunity(opportunity_id):
+        search_service.close_past_opportunities(get_db())
         opp = search_service.get_opportunity(get_db(), opportunity_id)
         if opp is None:
             flash("Opportunity not found.", "error")
@@ -142,6 +144,7 @@ def create_app(db_path=None):
     @require_role("Admin")
     def admin_dashboard():
         conn = get_db()
+        search_service.close_past_opportunities(conn)
         return render_template("admin_dashboard.html", stats=admin_service.summary(conn),
                                opportunities=admin_service.list_opportunities(conn))
 
