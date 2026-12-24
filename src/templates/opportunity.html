@@ -18,9 +18,14 @@
       <dt class="col-5 col-md-2">Seats left</dt><dd class="col-7 col-md-4">{{ opp.seats_left }}</dd>
     </dl>
     <p>{{ opp.description }}</p>
+    {% if opp.status == 'Open' %}
     <form method="post" action="{{ url_for('signup', opportunity_id=opp.opportunity_id) }}">
       <button class="btn btn-primary" type="submit">Sign Up</button>
     </form>
+    {% else %}
+    <button class="btn btn-secondary" type="button" disabled>Sign-up closed</button>
+    <p class="small text-muted mt-2 mb-0">This opportunity is {{ opp.status }}, so new sign-ups are not accepted.</p>
+    {% endif %}
   </div>
 </div>
 {% endblock %}
